@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f1d1b" />
+  <title>Ny oppskrift — Leosin</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">Leosin</span>
+      </a>
+      <a class="btn btn-ghost" href="index.html">← Avbryt</a>
+    </div>
+  </header>
+
+  <main class="wrap form-page">
+    <h1 id="page-title">Ny oppskrift</h1>
+
+    <section class="card">
+      <label class="field">
+        <span>Hent fra lenke</span>
+        <div class="row">
+          <input id="import-url" type="url" placeholder="https://eksempel.no/oppskrift" inputmode="url" />
+          <button id="import-btn" class="btn btn-primary" type="button">Hent</button>
+        </div>
+        <small class="muted" id="import-status">Vi prøver å lese tittel, bilde, ingredienser og fremgangsmåte automatisk.</small>
+      </label>
+    </section>
+
+    <form id="recipe-form" class="card form" novalidate>
+      <label class="field">
+        <span>Tittel *</span>
+        <input id="title" type="text" required maxlength="160" />
+      </label>
+
+      <label class="field">
+        <span>Beskrivelse</span>
+        <textarea id="description" rows="2" maxlength="600"></textarea>
+      </label>
+
+      <div class="field">
+        <span>Bilde</span>
+        <div class="image-picker">
+          <div class="image-preview" id="image-preview" aria-hidden="true"></div>
+          <div class="image-controls">
+            <input id="image-url" type="url" placeholder="Bilde-URL" inputmode="url" />
+            <div class="row">
+              <label class="btn btn-ghost file-btn">
+                Last opp bilde
+                <input id="image-file" type="file" accept="image/*" hidden />
+              </label>
+              <button type="button" id="image-clear" class="btn btn-ghost">Fjern</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <label class="field">
+          <span>Forberedelse (min)</span>
+          <input id="prep-time" type="number" min="0" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span>Koketid (min)</span>
+          <input id="cook-time" type="number" min="0" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span>Porsjoner</span>
+          <input id="servings" type="number" min="1" inputmode="numeric" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Ingredienser *</span>
+        <textarea id="ingredients" rows="8" placeholder="En per linje, f.eks.&#10;400g pasta&#10;2 fedd hvitløk&#10;1 ss olivenolje" required></textarea>
+        <small class="muted">Én ingrediens per linje.</small>
+      </label>
+
+      <label class="field">
+        <span>Fremgangsmåte *</span>
+        <textarea id="steps" rows="10" placeholder="Ett steg per linje eller med tomlinjer mellom" required></textarea>
+        <small class="muted">Ett steg per linje, eller separer med tom linje.</small>
+      </label>
+
+      <label class="field">
+        <span>Tagger</span>
+        <input id="tags" type="text" placeholder="middag, pasta, hurtigmat" />
+        <small class="muted">Skill med komma. Brukes til filtrering.</small>
+      </label>
+
+      <label class="field">
+        <span>Kildelenke</span>
+        <input id="source-url" type="url" placeholder="https://…" inputmode="url" />
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Lagre oppskrift</button>
+        <a href="index.html" class="btn btn-ghost">Avbryt</a>
+      </div>
+    </form>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/add.js"></script>
+</body>
+</html>
