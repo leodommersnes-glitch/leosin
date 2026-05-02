@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f1d1b" />
+  <title>Leosin — oppskrifter</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">Leosin</span>
+      </a>
+      <a class="btn btn-primary" href="add.html">+ Ny oppskrift</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Mine oppskrifter</h1>
+      <p class="muted">Samle, lagre og kopier ingredienser rett til handlelisten.</p>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Søk i oppskrifter…" autocomplete="off" />
+      <div class="tags" id="tag-filter"></div>
+    </section>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+
+    <section id="empty" class="empty hidden">
+      <div class="empty-card">
+        <div class="empty-emoji">🍳</div>
+        <h2>Ingen oppskrifter ennå</h2>
+        <p class="muted">Legg til din første ved å lime inn en lenke eller fylle inn manuelt.</p>
+        <a class="btn btn-primary" href="add.html">+ Legg til oppskrift</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
