@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Pengeflyt — Personlig økonomi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4E79'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='18' fill='white'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20260513a" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">P</div>
+      <div>
+        <h1>Pengeflyt</h1>
+        <span class="tagline">Last opp. Se mønsteret. Ta kontroll.</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <section id="upload-section">
+      <div class="intro">
+        <h2>Last opp kontoutskrifter</h2>
+        <p>Slipp CSV- eller Excel-filer i feltet under for å få en ren månedsoversikt. Alt prosesseres i nettleseren — ingenting sendes til en server.</p>
+      </div>
+
+      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Last opp filer">
+        <div class="drop-icon">↑</div>
+        <div class="drop-title">Slipp filer her, eller klikk for å bla</div>
+        <div class="drop-sub">Støtter .csv, .xlsx og .xls — flere filer OK</div>
+        <input id="file-input" type="file" accept=".csv,.xlsx,.xls" multiple hidden />
+      </div>
+
+      <div id="file-list" class="file-list"></div>
+
+      <button id="analyze-btn" class="btn btn-primary" disabled>Analyser</button>
+    </section>
+
+    <section id="preview-section" hidden>
+      <div class="preview-header">
+        <h2>Forhåndsvisning</h2>
+        <p>Vi tolket filen slik. Kontroller at dato, beskrivelse og beløp ser riktige ut før vi går videre.</p>
+      </div>
+      <div id="preview-meta" class="preview-meta"></div>
+      <div class="tx-table-wrap">
+        <table id="preview-table">
+          <thead>
+            <tr>
+              <th>Dato</th>
+              <th>Beskrivelse</th>
+              <th style="text-align:right">Beløp</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="preview-actions">
+        <button id="preview-cancel" class="btn btn-ghost">Avbryt</button>
+        <button id="preview-confirm" class="btn btn-primary">Bekreft og analyser</button>
+      </div>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-toolbar">
+        <div class="period-block">
+          <div id="year-tabs" class="year-tabs" hidden></div>
+          <div id="period-label" class="period-label"></div>
+        </div>
+        <div class="dashboard-actions">
+          <button id="export-btn" class="btn btn-ghost btn-icon" title="Eksporter valgt periode til Excel">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M8 1a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V1.75A.75.75 0 0 1 8 1ZM3 12.75a.75.75 0 0 1 .75.75v.75h8.5v-.75a.75.75 0 0 1 1.5 0v1.5a.75.75 0 0 1-.75.75h-10a.75.75 0 0 1-.75-.75v-1.5a.75.75 0 0 1 .75-.75Z"/>
+            </svg>
+            Eksporter til Excel
+          </button>
+          <button id="learn-btn" class="btn btn-primary" title="Lagre dagens kategoriseringer som regler for fremtidige opplastinger">Lagre og lær</button>
+          <button id="settings-btn" class="btn btn-ghost" title="Innstillinger">Innstillinger</button>
+          <button id="reset-btn" class="btn btn-ghost">Last opp flere filer</button>
+          <button id="clear-data-btn" class="btn btn-link" title="Slett alle lagrede transaksjoner">Tøm data</button>
+        </div>
+      </div>
+
+      <div id="month-tabs" class="month-tabs"></div>
+
+      <div id="summary-cards" class="summary-cards"></div>
+
+      <div id="outstanding-card" class="panel outstanding-panel" hidden></div>
+
+      <div class="dashboard-grid">
+        <div id="top-categories" class="panel top-categories-panel"></div>
+        <div id="year-trend" class="panel year-trend-panel"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Forbruk per kategori</h3>
+        <div id="category-chart" class="category-chart"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Transaksjoner</h3>
+        <div class="tx-toolbar">
+          <label>
+            <span class="filter-label">Type</span>
+            <select id="filter-type"></select>
+          </label>
+          <label>
+            <span class="filter-label">Kategori</span>
+            <select id="filter-category"></select>
+          </label>
+          <label>
+            <span class="filter-label">Utlegg</span>
+            <select id="filter-utlegg"></select>
+          </label>
+          <span id="tx-count" class="tx-count"></span>
+        </div>
+        <div class="tx-table-wrap">
+          <table id="tx-table">
+            <thead>
+              <tr>
+                <th>Dato</th>
+                <th>Beskrivelse</th>
+                <th style="text-align:right">Beløp</th>
+                <th>Type</th>
+                <th>Kategori</th>
+                <th>Utlegg</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="period-overlay" class="settings-overlay" hidden>
+    <div class="settings-modal period-modal" role="dialog" aria-labelledby="period-title">
+      <div class="settings-header">
+        <h2 id="period-title">Periodisering</h2>
+        <button class="settings-close" aria-label="Lukk" onclick="UI.closePeriodization()">×</button>
+      </div>
+      <div id="period-body" class="settings-body period-body"></div>
+    </div>
+  </div>
+
+  <div id="settings-overlay" class="settings-overlay" hidden>
+    <div class="settings-modal" role="dialog" aria-labelledby="settings-title">
+      <div class="settings-header">
+        <h2 id="settings-title">Innstillinger</h2>
+        <button class="settings-close" aria-label="Lukk" onclick="UI.closeSettings()">×</button>
+      </div>
+      <div id="settings-body" class="settings-body" data-tab="categories"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <script src="js/parser.js?v=20260513a"></script>
+  <script src="js/ui.js?v=20260513a"></script>
+  <script src="js/app.js?v=20260513a"></script>
+</body>
+</html>
